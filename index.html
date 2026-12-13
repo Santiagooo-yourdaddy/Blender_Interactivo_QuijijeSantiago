@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blender CAD Academy | Fundamentos Teóricos 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Librería jsPDF para generación de Certificado Oficial en PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">3D</div>
+      <div>
+        <h1>Blender<span>CAD</span></h1>
+        <p class="subtitle">Fundamentos Teóricos de Modelado 3D</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div id="student-pill" class="student-pill hidden">
+        <span class="dot"></span>
+        <span id="display-student-name">Estudiante</span>
+      </div>
+      <button id="theme-toggle" class="icon-btn" title="Cambiar tema Oscuro / Claro" aria-label="Cambiar tema">
+        ☀️
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PANTALLA 1: BIENVENIDA Y REGISTRO -->
+    <section id="welcome-screen" class="card welcome-card active">
+      <div class="badge-tag">Módulo Aplicaciones Ofimáticas • CAD</div>
+      <h2>Domina la Arquitectura 3D de Blender aplicada al Diseño CAD</h2>
+      <p class="lead">
+        Explora los fundamentos geométricos, topológicos y no destructivos del modelado poligonal en 3 niveles progresivos y obtén tu certificado oficial al aprobar la evaluación final.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>01. Básico</strong>
+          <span>Espacio Cartesiano Z-Up y Anatomía de Malla</span>
+        </div>
+        <div class="feature-item">
+          <strong>02. Intermedio</strong>
+          <span>Topología (Quads/Tris) y Precisión Numérica</span>
+        </div>
+        <div class="feature-item">
+          <strong>03. Avanzado</strong>
+          <span>Modificadores No Destructivos y Booleanas</span>
+        </div>
+      </div>
+
+      <form id="register-form" class="register-box" novalidate>
+        <label for="student-name">Nombre Completo del Estudiante (para el Certificado):</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Ej. Santiago Quijije Ulloa"
+            autocomplete="name"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Comenzar Ruta 3D →</button>
+        </div>
+        <small id="name-error" class="error-msg"></small>
+      </form>
+    </section>
+
+    <!-- PANTALLA 2: PLATAFORMA DE APRENDIZAJE -->
+    <section id="learning-screen" class="hidden">
+      <!-- Navegación de Niveles -->
+      <nav class="stepper" aria-label="Progreso de niveles">
+        <button class="step-btn active" data-target="level-1" id="tab-1">
+          <span class="step-num">1</span>
+          <span class="step-label">Básico</span>
+        </button>
+        <button class="step-btn locked" data-target="level-2" id="tab-2" disabled>
+          <span class="step-num">🔒</span>
+          <span class="step-label">Intermedio</span>
+        </button>
+        <button class="step-btn locked" data-target="level-3" id="tab-3" disabled>
+          <span class="step-num">🔒</span>
+          <span class="step-label">Avanzado</span>
+        </button>
+        <button class="step-btn locked" data-target="exam-section" id="tab-exam" disabled>
+          <span class="step-num">📝</span>
+          <span class="step-label">Evaluación (10 pts)</span>
+        </button>
+      </nav>
+
+      <!-- NIVEL 1: BÁSICO -->
+      <article id="level-1" class="card module-panel active">
+        <div class="module-header">
+          <span class="level-pill basic">Nivel 1 • Básico</span>
+          <h2>Espacio Cartesiano 3D y Anatomía de la Malla Poligonal</h2>
+        </div>
+
+        <div class="theory-grid">
+          <div class="theory-block">
+            <h3>1. Sistema de Coordenadas (Z-Up)</h3>
+            <p>
+              A diferencia de otros motores gráficos, Blender utiliza un sistema cartesiano derecho con el eje <strong>Z hacia arriba (Z-Up)</strong>, ideal para arquitectura y CAD:
+            </p>
+            <ul class="axis-list">
+              <li><span class="axis x">Eje X (Rojo)</span> Ancho / Lateral (Izquierda - Derecha)</li>
+              <li><span class="axis y">Eje Y (Verde)</span> Profundidad (Adelante - Atrás)</li>
+              <li><span class="axis z">Eje Z (Azul)</span> Altura / Elevación (Arriba - Abajo)</li>
+            </ul>
+          </div>
+
+          <!-- Diagrama Visual CSS de Componentes de Malla -->
+          <div class="visual-box">
+            <div class="mesh-diagram">
+              <div class="wire-quad">
+                <span class="v-dot tl" title="Vértice"></span>
+                <span class="v-dot tr" title="Vértice"></span>
+                <span class="v-dot bl" title="Vértice"></span>
+                <span class="v-dot br" title="Vértice"></span>
+                <span class="face-label">CARA (Face)</span>
+              </div>
+              <div class="legend-row">
+                <span><i class="dot-v"></i> Vértice (0D)</span>
+                <span><i class="line-e"></i> Arista (1D)</span>
+                <span><i class="box-f"></i> Cara (2D)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-3">
+          <div class="info-mini">
+            <h4>Vértice (Vertex)</h4>
+            <p>Punto único en el espacio 3D definido por coordenadas $(X, Y, Z)$. Es la unidad mínima de geometría.</p>
+          </div>
+          <div class="info-mini">
+            <h4>Arista (Edge)</h4>
+            <p>Segmento recto que conecta exactamente <strong>2 vértices</strong>. Define los bordes y pliegues del modelo.</p>
+          </div>
+          <div class="info-mini">
+            <h4>Cara (Face)</h4>
+            <p>Superficie plana cerrada por <strong>3 o más aristas</strong>. Es lo que el motor de renderizado hace visible.</p>
+          </div>
+        </div>
+
+        <!-- Mini Actividad Nivel 1 -->
+        <div class="activity-box">
+          <h3>⚡ Reto Interactivo Nivel 1: Identifica el Concepto</h3>
+          <p>Selecciona la respuesta correcta para desbloquear el Nivel Intermedio:</p>
+          <div class="mini-quiz" data-level="1">
+            <p class="question-text">En el viewport de Blender, ¿qué color identifica al eje de altura (Z) y cuántos vértices mínimo necesita una cara cerrada?</p>
+            <div class="options-row">
+              <button type="button" class="opt-btn" data-correct="false">Verde y 2 vértices</button>
+              <button type="button" class="opt-btn" data-correct="true">Azul y 3 vértices</button>
+              <button type="button" class="opt-btn" data-correct="false">Rojo y 4 vértices</button>
+            </div>
+            <p class="feedback-text" id="fb-1"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- NIVEL 2: INTERMEDIO -->
+      <article id="level-2" class="card module-panel hidden">
+        <div class="module-header">
+          <span class="level-pill inter">Nivel 2 • Intermedio</span>
+          <h2>Topología Poligonal y Transformaciones de Precisión CAD</h2>
+        </div>
+
+        <div class="cards-3">
+          <div class="info-mini">
+            <h4>Tris (3 lados)</h4>
+            <p>Triángulos. Siempre son planos; usados en motores de videojuegos y exportación STL para impresión 3D.</p>
+          </div>
+          <div class="info-mini highlight-blue">
+            <h4>Quads (4 lados)</h4>
+            <p><strong>Estándar de oro en modelado.</strong> Permiten flujo limpio de bucles (Edge Loops) y subdivisión sin artefactos.</p>
+          </div>
+          <div class="info-mini">
+            <h4>N-Gons (&gt; 4 lados)</h4>
+            <p>Polígonos de 5 o más lados. Útiles en superficies planas CAD, pero problemáticos al deformar o suavizar.</p>
+          </div>
+        </div>
+
+        <div class="theory-block mt-1">
+          <h3>Transformaciones Exactas por Teclado (Flujo CAD)</h3>
+          <p>
+            En diseño técnico no se mueve "a ojo". En Blender se encadena: <strong>[Acción] + [Eje] + [Valor Numérico]</strong>.
+          </p>
+          <div class="shortcut-grid">
+            <div class="shortcut-card"><kbd>G</kbd> + <kbd>X</kbd> + <kbd>5</kbd><span>Desplaza (Grab) exactamente 5 metros en el eje X.</span></div>
+            <div class="shortcut-card"><kbd>R</kbd> + <kbd>Z</kbd> + <kbd>90</kbd><span>Rota (Rotate) exactamente 90° alrededor del eje Z.</span></div>
+            <div class="shortcut-card"><kbd>S</kbd> + <kbd>Shift+Z</kbd><span>Escala (Scale) en X e Y bloqueando la altura Z.</span></div>
+            <div class="shortcut-card"><kbd>Ctrl</kbd> + <kbd>A</kbd><span>Aplica escala/rotación para evitar deformaciones en biseles.</span></div>
+          </div>
+        </div>
+
+        <!-- Mini Actividad Nivel 2 -->
+        <div class="activity-box">
+          <h3>⚡ Reto Interactivo Nivel 2: Precisión Paramétrica</h3>
+          <p>Resuelve este caso práctico para desbloquear el Nivel Avanzado:</p>
+          <div class="mini-quiz" data-level="2">
+            <p class="question-text">Necesitas girar una pieza mecánica exactamente 45 grados sobre su eje vertical y mantener una topología limpia para subdividir. ¿Qué combinación y polígono debes priorizar?</p>
+            <div class="options-row">
+              <button type="button" class="opt-btn" data-correct="true">R + Z + 45 y topología basada en Quads</button>
+              <button type="button" class="opt-btn" data-correct="false">G + Y + 45 y topología de N-Gons</button>
+              <button type="button" class="opt-btn" data-correct="false">S + Z + 45 y solo Tris</button>
+            </div>
+            <p class="feedback-text" id="fb-2"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- NIVEL 3: AVANZADO -->
+      <article id="level-3" class="card module-panel hidden">
+        <div class="module-header">
+          <span class="level-pill adv">Nivel 3 • Avanzado</span>
+          <h2>Modelado No Destructivo: Modificadores y Operaciones Booleanas</h2>
+        </div>
+
+        <p>
+          El <strong>flujo no destructivo</strong> permite modificar la geometría mediante una pila (<em>Modifier Stack</em>) en tiempo real sin destruir la malla base original, replicando el comportamiento paramétrico de programas CAD industriales.
+        </p>
+
+        <div class="cards-2 mt-1">
+          <div class="info-mini">
+            <h4>🪞 Mirror (Simetría)</h4>
+            <p>Refleja la geometría respecto al punto de origen. Reduce a la mitad el tiempo de modelado en piezas simétricas.</p>
+          </div>
+          <div class="info-mini">
+            <h4>📐 Bevel (Bisel / Chaflán)</h4>
+            <p>Redondea o achaflana aristas vivas mediante segmentos exactos, aportando realismo físico y precisión mecánica.</p>
+          </div>
+          <div class="info-mini">
+            <h4>🧱 Solidify (Solidificar)</h4>
+            <p>Convierte una superficie plana sin grosor (2D) en un sólido con espesor milimétrico uniforme.</p>
+          </div>
+          <div class="info-mini highlight-orange">
+            <h4>⚙️ Boolean (Operaciones Booleanas)</h4>
+            <p>Permite perforar o fusionar volúmenes mediante tres operaciones: <strong>Difference</strong> (restar), <strong>Union</strong> (unir) e <strong>Intersect</strong> (intersección).</p>
+          </div>
+        </div>
+
+        <!-- Mini Actividad Nivel 3 -->
+        <div class="activity-box">
+          <h3>⚡ Reto Interactivo Nivel 3: Pila de Modificadores</h3>
+          <p>Completa este último reto para habilitar la Evaluación Final sobre 10 puntos:</p>
+          <div class="mini-quiz" data-level="3">
+            <p class="question-text">Si deseas perforar un agujero cilíndrico pasante en una placa metálica sin perder la posibilidad de mover el agujero después, ¿qué modificador y modo usas?</p>
+            <div class="options-row">
+              <button type="button" class="opt-btn" data-correct="false">Solidify en modo Union</button>
+              <button type="button" class="opt-btn" data-correct="true">Boolean en modo Difference</button>
+              <button type="button" class="opt-btn" data-correct="false">Mirror en modo Intersect</button>
+            </div>
+            <p class="feedback-text" id="fb-3"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- EVALUACIÓN FINAL AUTOMATIZADA -->
+      <article id="exam-section" class="card module-panel hidden">
+        <div class="module-header">
+          <span class="level-pill exam">Evaluación Final • 10 Puntos</span>
+          <h2>Prueba de Certificación: Blender aplicado al CAD</h2>
+          <p>Responde las 10 preguntas. Necesitas una calificación mínima de <strong>7.0 / 10.0</strong> para emitir tu Certificado Oficial en PDF.</p>
+        </div>
+
+        <form id="exam-form">
+          <div id="questions-container"></div>
+          <div class="exam-footer">
+            <button type="submit" class="btn btn-primary btn-lg">Calificar Evaluación Final</button>
+          </div>
+        </form>
+
+        <!-- Panel de Resultados -->
+        <div id="result-box" class="result-card hidden">
+          <div id="result-badge" class="result-badge">APROBADO</div>
+          <h3 id="result-score">Calificación: 0.0 / 10.0</h3>
+          <p id="result-message"></p>
+          <div class="result-actions">
+            <button type="button" id="download-pdf-btn" class="btn btn-success hidden">
+              📄 Descargar Certificado Oficial (PDF)
+            </button>
+            <button type="button" id="retry-exam-btn" class="btn btn-secondary">
+              🔄 Reintentar Evaluación
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Plataforma Educativa Interactiva • Fundamentos Teóricos de Blender (Enfoque CAD) • 2026</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
